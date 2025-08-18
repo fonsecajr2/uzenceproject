@@ -1,23 +1,34 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { DataTable } from "./DataTable";
+import type { Column } from "./DataTable";
 
-const meta: Meta<typeof DataTable<any>> = {
-  title: "Components/DataTable",
-  component: DataTable,
-};
-export default meta;
+interface Person {
+  name: string;
+  age: number;
+}
 
-type Story = StoryObj<typeof DataTable<any>>;
-
-const columns = [
+const columns: Column<Person>[] = [
   { key: "name", title: "Name", dataIndex: "name" },
   { key: "age", title: "Age", dataIndex: "age" },
 ];
 
-const data = [
+const data: Person[] = [
   { name: "Alice", age: 25 },
   { name: "Bob", age: 30 },
 ];
+
+const meta: Meta<typeof DataTable<Person>> = {
+  title: "Components/DataTable",
+  component: DataTable<Person>,
+  argTypes: {
+    loading: { control: "boolean" },
+    selectable: { control: "boolean" },
+    onRowSelect: { action: "row selected" },
+  },
+};
+export default meta;
+
+type Story = StoryObj<typeof DataTable<Person>>;
 
 export const Default: Story = {
   args: { data, columns },

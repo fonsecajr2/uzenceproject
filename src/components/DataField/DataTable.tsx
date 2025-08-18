@@ -35,39 +35,61 @@ export function DataTable<T>({
     onRowSelect?.(newSelection);
   };
 
-  if (loading) return <p>Loading...</p>;
-  if (data.length === 0) return <p>No data available</p>;
+  if (loading)
+    return (
+      <p className="text-center text-gray-500 py-4 animate-pulse">
+        Loading...
+      </p>
+    );
+
+  if (data.length === 0)
+    return <p className="text-center text-gray-400 py-4">No data available</p>;
 
   return (
-    <table className="min-w-full border">
-      <thead>
-        <tr>
-          {selectable && <th />}
-          {columns.map((col) => (
-            <th key={col.key} className="border px-2 py-1">{col.title}</th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {data.map((row, i) => (
-          <tr key={i} className="border">
-            {selectable && (
-              <td>
-                <input
-                  type="checkbox"
-                  checked={selected.includes(row)}
-                  onChange={() => toggleRow(row)}
-                />
-              </td>
-            )}
+    <div className="overflow-x-auto rounded-lg shadow-md border border-gray-200">
+      <table className="min-w-full border-collapse text-sm">
+        <thead>
+          <tr className="bg-indigo-500 text-white text-left">
+            {selectable && <th className="px-3 py-2 w-10"></th>}
             {columns.map((col) => (
-              <td key={col.key} className="border px-2 py-1">
-                {String(row[col.dataIndex])}
-              </td>
+              <th
+                key={col.key}
+                className="px-3 py-2 font-semibold border-b border-indigo-400"
+              >
+                {col.title}
+              </th>
             ))}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {data.map((row, i) => (
+            <tr
+              key={i}
+              className="hover:bg-indigo-50 even:bg-gray-50 transition-colors"
+            >
+              {selectable && (
+                <td className="px-3 py-2 text-center">
+                  <input
+                    type="checkbox"
+                    checked={selected.includes(row)}
+                    onChange={() => toggleRow(row)}
+                    className="accent-indigo-500"
+                  />
+                </td>
+              )}
+              {columns.map((col) => (
+                <td
+                  key={col.key}
+                  className="px-3 py-2 border-t border-gray-200 text-gray-700"
+                >
+                  {String(row[col.dataIndex])}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
+  
